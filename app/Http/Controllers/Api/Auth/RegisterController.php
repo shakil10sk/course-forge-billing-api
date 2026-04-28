@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
+use App\Mail\WelcomeMail;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class RegisterController extends Controller
 {
@@ -22,6 +24,7 @@ class RegisterController extends Controller
         ]);
 
         event(new Registered($user));
+        Mail::to($user->email)->queue(new WelcomeMail($user));
 
         $token = $user->createToken($request->input('device_name', 'api'))->plainTextToken;
 
