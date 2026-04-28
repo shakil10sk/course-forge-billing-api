@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
+use App\Enums\InvoiceStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Stripe\Stripe;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Stripe\Refund;
+use Stripe\Stripe;
 
 class RefundController extends Controller
 {
@@ -20,19 +23,42 @@ class RefundController extends Controller
         ]);
 
         $invoice = Invoice::withoutGlobalScopes()->findOrFail($data['invoice_id']);
+        abort_unless($invoice->isPaid(), 422, 'Only paid invoices can be refunded.');
+
+        $amount = $data['amount_cents'] ?? $invoice->amount_paid_cents;
+        abort_if($amount > $invoice->amount_paid_cents, 422, 'Refund amount exceeds the paid amount.');
 
         Stripe::setApiKey(config('cashier.secret'));
 
-        // Pull the original charge ID from Stripe via the invoice's payment intent.
         $stripeInvoice = \Stripe\Invoice::retrieve($invoice->stripe_invoice_id);
         $chargeId = $stripeInvoice->charge ?? null;
         abort_if(! $chargeId, 422, 'Invoice has no associated charge to refund.');
 
-        $refund = Refund::create([
-            'charge' => $chargeId,
-            'amount' => $data['amount_cents'] ?? null,
-            'reason' => $data['reason'] ?? 'requested_by_customer',
-        ]);
+        $refund = DB::transaction(function () use ($chargeId, $amount, $data, $invoice, $request) {
+            $refund = Refund::create([
+                'charge' => $chargeId,
+                'amount' => $amount,
+                'reason' => $data['reason'] ?? 'requested_by_customer',
+            ]);
+
+            // Mirror the refund on the local invoice and snapshot who did it for auditing.
+            $isFullRefund = $amount >= $invoice->amount_paid_cents;
+            $invoice->update([
+                'status' => $isFullRefund ? InvoiceStatus::Void : $invoice->status,
+                'amount_paid_cents' => max($invoice->amount_paid_cents - $amount, 0),
+            ]);
+
+            Log::info('Admin refund issued', [
+                'admin_id' => $request->user()->id,
+                'admin_email' => $request->user()->email,
+                'invoice_id' => $invoice->id,
+                'stripe_refund_id' => $refund->id,
+                'amount_cents' => $amount,
+                'reason' => $data['reason'] ?? 'requested_by_customer',
+            ]);
+
+            return $refund;
+        });
 
         return response()->json([
             'data' => [
@@ -40,6 +66,7 @@ class RefundController extends Controller
                 'amount_cents' => $refund->amount,
                 'status' => $refund->status,
                 'invoice_id' => $invoice->id,
+                'invoice_status' => $invoice->fresh()->status->value,
             ],
         ], 201);
     }

@@ -67,11 +67,27 @@ class PaymentMethodController extends Controller
     public function destroy(Request $request, string $id): JsonResponse
     {
         $user = $request->user();
-        $pm = collect($user->paymentMethods())->firstWhere('id', $id);
+        $methods = collect($user->paymentMethods());
+        $pm = $methods->firstWhere('id', $id);
 
         abort_if(! $pm, 404, 'Payment method not found.');
 
+        // Don't let a user with an active subscription delete their last/only card —
+        // Stripe will fail the next renewal and put them in past_due.
+        if ($methods->count() === 1 && $user->subscribed()) {
+            abort(422, 'You cannot remove your only payment method while you have an active subscription. Add another card first.');
+        }
+
+        $isDefault = $user->defaultPaymentMethod()?->id === $id;
         $pm->delete();
+
+        // If we removed the default, promote one of the remaining cards.
+        if ($isDefault) {
+            $next = collect($user->paymentMethods())->first();
+            if ($next) {
+                $user->updateDefaultPaymentMethod($next->id);
+            }
+        }
 
         return response()->json(['message' => 'Payment method removed.']);
     }

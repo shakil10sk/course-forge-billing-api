@@ -14,15 +14,17 @@ class TrackApiUsage
     {
         $response = $next($request);
 
-        if ($request->user() && $response->getStatusCode() < 500) {
-            // Defer the insert so we don't block the response.
+        $status = $response->getStatusCode();
+
+        // Don't count rate-limited or server-errored responses against the user's quota.
+        if ($request->user() && $status < 500 && $status !== 429) {
             UsageRecord::withoutGlobalScopes()->create([
                 'user_id' => $request->user()->id,
                 'metric' => UsageMetric::ApiCall,
                 'quantity' => 1,
                 'endpoint' => $request->path(),
                 'method' => $request->method(),
-                'status_code' => $response->getStatusCode(),
+                'status_code' => $status,
                 'metered_at' => now(),
             ]);
         }
