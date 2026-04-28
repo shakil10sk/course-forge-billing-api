@@ -14,7 +14,7 @@ class CouponController extends Controller
         $user = $request->user();
         abort_unless($user->subscribed(), 422, 'No active subscription to apply a coupon to.');
 
-        $coupon = Coupon::active()->where('code', $request->string('code'))->first();
+        $coupon = Coupon::active()->where('code', $request->input('code'))->first();
         abort_if(! $coupon, 404, 'Coupon not found or no longer active.');
         abort_if(! $coupon->stripe_promotion_code_id, 422, 'Coupon is not linked to a Stripe promotion code.');
 

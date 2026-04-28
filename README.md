@@ -67,6 +67,8 @@ Run the test suite:
 php artisan test
 ```
 
+> **Note on PHP 8.5:** if you're running PHP 8.5, Laravel 11's stock `config/database.php` triggers a `PDO::MYSQL_ATTR_SSL_CA` deprecation that PHPUnit 11 surfaces as "DEPR" warnings. The tests still pass — assertion counts are correct. Production deployments on PHP 8.2/8.3/8.4 don't show this. Will be resolved when Laravel ships its 8.5-compatible config patch.
+
 ## Stripe Setup
 
 1. Create a free Stripe account, switch to **Test mode**.

@@ -33,7 +33,7 @@ class SubscriptionController extends Controller
             return response()->json(['message' => 'You already have an active subscription. Use PATCH /api/subscription to swap plans.'], 422);
         }
 
-        $plan = Plan::where('slug', $request->string('plan_slug'))->firstOrFail();
+        $plan = Plan::where('slug', $request->input('plan_slug'))->firstOrFail();
         abort_if(! $plan->stripe_price_id, 422, 'This plan is not yet linked to a Stripe price ID.');
 
         $builder = $user->newSubscription('default', $plan->stripe_price_id);
@@ -47,7 +47,7 @@ class SubscriptionController extends Controller
         }
 
         try {
-            $subscription = $builder->create($request->string('payment_method_id'));
+            $subscription = $builder->create($request->input('payment_method_id'));
         } catch (IncompletePayment $e) {
             return response()->json([
                 'message' => 'Payment requires additional confirmation.',
@@ -65,7 +65,7 @@ class SubscriptionController extends Controller
         $user = $request->user();
         abort_unless($user->subscribed(), 422, 'No active subscription to swap.');
 
-        $newPlan = Plan::where('slug', $request->string('plan_slug'))->firstOrFail();
+        $newPlan = Plan::where('slug', $request->input('plan_slug'))->firstOrFail();
         abort_if(! $newPlan->stripe_price_id, 422, 'Target plan is not yet linked to a Stripe price.');
 
         $sub = $user->subscription();

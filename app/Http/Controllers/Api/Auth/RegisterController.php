@@ -17,9 +17,9 @@ class RegisterController extends Controller
     public function store(RegisterRequest $request): JsonResponse
     {
         $user = User::create([
-            'name' => $request->string('name'),
-            'email' => $request->string('email'),
-            'password' => Hash::make($request->string('password')),
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+            'password' => Hash::make($request->input('password')),
             'role' => Role::User,
         ]);
 

@@ -49,7 +49,7 @@ class PaymentMethodController extends Controller
         $user = $request->user();
         $user->createOrGetStripeCustomer();
 
-        $pm = $user->addPaymentMethod($request->string('payment_method_id'));
+        $pm = $user->addPaymentMethod($request->input('payment_method_id'));
 
         if ($request->boolean('set_default', true)) {
             $user->updateDefaultPaymentMethod($pm->id);
