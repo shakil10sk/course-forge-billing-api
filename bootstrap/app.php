@@ -15,7 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+            'plan.limit' => \App\Http\Middleware\EnforcePlanLimit::class,
+            'usage.track' => \App\Http\Middleware\TrackApiUsage::class,
+            'plan.rate' => \App\Http\Middleware\ApplyPlanRateLimit::class,
+            'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

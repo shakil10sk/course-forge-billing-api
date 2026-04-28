@@ -6,10 +6,12 @@ use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\Auth\ProfileController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\CouponController;
+use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\PaymentMethodController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\StripeWebhookController;
 use App\Http\Controllers\Api\SubscriptionController;
+use App\Http\Controllers\Api\UsageController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('stripe/webhook', [StripeWebhookController::class, 'handleWebhook'])->name('stripe.webhook');
@@ -50,4 +52,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('payment-methods/setup-intent', [PaymentMethodController::class, 'setupIntent'])->name('payment-methods.setup-intent');
     Route::post('payment-methods', [PaymentMethodController::class, 'store'])->name('payment-methods.store');
     Route::delete('payment-methods/{id}', [PaymentMethodController::class, 'destroy'])->name('payment-methods.destroy');
+
+    Route::get('usage', [UsageController::class, 'index'])->name('usage.index');
+
+    // Metered surface — these endpoints count against the user's plan.
+    Route::middleware(['plan.limit:api_call', 'usage.track'])->group(function () {
+        Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
+        Route::post('courses/{id}/summarize', [CourseController::class, 'summarize'])->name('courses.summarize');
+    });
 });
