@@ -23,5 +23,26 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Force JSON responses for anything hitting /api/* — covers signature
+        // failures and other middleware-thrown HttpExceptions which would
+        // otherwise render Laravel's stock HTML error page.
+        $exceptions->shouldRenderJsonWhen(function ($request) {
+            return $request->is('api/*') || $request->expectsJson();
+        });
+
+        // Clean up route-model-binding 404s — by the time the exception handler runs,
+        // ModelNotFoundException has been wrapped in NotFoundHttpException, so we look
+        // at its previous() to figure out which model went missing.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, $request) {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+            $previous = $e->getPrevious();
+            if ($previous instanceof \Illuminate\Database\Eloquent\ModelNotFoundException) {
+                return response()->json([
+                    'message' => class_basename($previous->getModel()).' not found.',
+                ], 404);
+            }
+            return response()->json(['message' => 'Resource not found.'], 404);
+        });
     })->create();

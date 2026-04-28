@@ -28,8 +28,8 @@ class UsageController extends Controller
         $apiCalls = (int) ($records[UsageMetric::ApiCall->value] ?? 0);
         $aiTokens = (int) ($records[UsageMetric::AiTokens->value] ?? 0);
 
-        $apiLimit = $plan->api_call_limit ?? 0;
-        $tokenLimit = $plan->ai_token_limit ?? 0;
+        $apiLimit = $plan?->api_call_limit ?? 0;
+        $tokenLimit = $plan?->ai_token_limit ?? 0;
 
         return response()->json([
             'period_start' => $start->toIso8601String(),
