@@ -10,12 +10,18 @@ A Stripe-billed subscription REST API for a fictional course platform — full s
 
 - **API root:** `GET /` → service info
 - **Docs:** `GET /docs` (Scribe)
-- **Postman collection:** `docs/postman_collection.json`
+- **Postman collection (full):** `docs/postman_collection.json` — every endpoint
+- **Postman collection (client demo):** `docs/demo_postman_collection.json` — trim 6-request flow: signup → subscribe → webhook → invoice email
+- **Demo runbook:** [`docs/DEMO.md`](docs/DEMO.md) — step-by-step script for screensharing the live demo to a client
+- **Production deploy guide:** [`docs/DEPLOY.md`](docs/DEPLOY.md) — Forge / Linux server runbook
+- **Endpoint sweep:** [`scripts/sweep.sh`](scripts/sweep.sh) — `BASE=… ./scripts/sweep.sh` hits all 33 routes and reports pass/fail
 
-A seeded user is included so you can sign in via Postman without setting up Stripe yourself:
+Seeded fixtures (local dev only — do **not** seed the default `DatabaseSeeder` in prod):
 
-- **Email:** `demo@courseforge.test`
-- **Password:** `demo123`
+| Email | Password | Role |
+|---|---|---|
+| `admin@courseforge.test` | `admin123` | admin |
+| `demo@courseforge.test` | `demo123` | user |
 
 ## Features
 
@@ -77,23 +83,29 @@ php artisan test
    STRIPE_KEY=pk_test_...
    STRIPE_SECRET=sk_test_...
    ```
-3. In the dashboard, create products + monthly recurring prices for **Starter ($19)**, **Pro ($49)**, **Team ($99)**. Copy the `price_xxx` IDs into `database/seeders/PlansSeeder.php`.
-4. Re-run `php artisan db:seed --class=PlansSeeder`.
+3. In the dashboard, create a recurring monthly product/price for **Starter ($19)** at https://dashboard.stripe.com/test/products. Copy its `price_…` ID into `.env` as `STRIPE_PRICE_STARTER`.
+4. Re-seed: `php artisan config:clear && php artisan db:seed --class=PlansSeeder --force`. (For Pro/Team to work too, create distinct prices and set `STRIPE_PRICE_PRO` / `STRIPE_PRICE_TEAM` — the schema's UNIQUE constraint forbids reusing one ID across plans.)
 5. Forward webhooks to your local server with the [Stripe CLI](https://stripe.com/docs/stripe-cli):
    ```bash
    stripe login
    stripe listen --forward-to localhost:8000/api/stripe/webhook
    ```
-   Copy the `whsec_...` it prints into `STRIPE_WEBHOOK_SECRET`.
+   Copy the `whsec_...` it prints into `STRIPE_WEBHOOK_SECRET`, then `php artisan config:clear`.
 6. Trigger a test event:
    ```bash
    stripe trigger invoice.payment_succeeded
    ```
 
+## Verifying Everything Works
+
+```bash
+./scripts/sweep.sh
+```
+
+Hits all 33 endpoints with appropriate auth + bodies and reports `PASS: 33 FAIL: 0`. Set `BASE=https://your-prod-host` to run against production.
+
 ## Deployment
 
-DigitalOcean $6 droplet, nginx + php-fpm, queue worker as a systemd unit, Stripe webhook URL pointed at `/api/stripe/webhook`. Mailer swapped to Postmark in prod. Full notes in `docs/architecture.md`.
+See [`docs/DEPLOY.md`](docs/DEPLOY.md) for a full runbook covering Laravel Forge setup, live Stripe configuration, queue worker daemon, and webhook endpoint registration.
 
-## Project Status
-
-WIP — see Issues for the roadmap.
+A starter `.env.production.example` template is included in the repo root.

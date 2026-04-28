@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "CourseForge — Live Demo",
+    "_postman_id": "cf-demo-0001-aaaa-bbbb-ccccdddd0001",
+    "description": "Client-facing demo flow: signup → subscribe → webhook → invoice email.\n\nRequests are ordered. Run them top-to-bottom. The auth token is captured from /auth/register and reused automatically.\n\nVariables:\n- baseUrl: http://localhost:8000 (swap to prod URL after deploy)\n- token: set automatically after step 1\n- demoEmail: set automatically (unique per run)\n- planSlug: which plan to subscribe to (default: starter)\n- paymentMethodId: Stripe test PM (default: pm_card_visa)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "demoEmail", "value": "", "type": "string" },
+    { "key": "planSlug", "value": "starter", "type": "string" },
+    { "key": "paymentMethodId", "value": "pm_card_visa", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "0. Health check (GET /up)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API is up', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/up", "host": ["{{baseUrl}}"], "path": ["up"] }
+      }
+    },
+    {
+      "name": "1. Signup (POST /api/auth/register)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const email = `demo+${Date.now()}@example.com`;",
+              "pm.collectionVariables.set('demoEmail', email);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201/200 created', () => pm.expect([200,201]).to.include(pm.response.code));",
+              "const j = pm.response.json();",
+              "pm.expect(j.token, 'token returned').to.be.a('string');",
+              "pm.collectionVariables.set('token', j.token);",
+              "console.log('Signed up:', j.user && j.user.email, '→ token cached');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"{{demoEmail}}\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\",\n  \"device_name\": \"postman\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "2a. Attach test card (POST /api/payment-methods)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('payment method attached', () => pm.expect([200,201]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"payment_method_id\": \"{{paymentMethodId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/payment-methods",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "payment-methods"]
+        }
+      }
+    },
+    {
+      "name": "2b. Subscribe (POST /api/subscription)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('subscription created', () => pm.expect([200,201]).to.include(pm.response.code));",
+              "console.log('Subscribed →', pm.response.text());"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plan_slug\": \"{{planSlug}}\",\n  \"payment_method_id\": \"{{paymentMethodId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/subscription",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "subscription"]
+        }
+      }
+    },
+    {
+      "name": "3. Webhook trigger (POST /api/stripe/webhook)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// In real Stripe flow this fires automatically. For demo we POST a fabricated invoice.payment_succeeded event.",
+              "const eventId = 'evt_demo_' + Date.now();",
+              "pm.collectionVariables.set('demoEventId', eventId);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('webhook accepted', () => pm.expect([200,204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{demoEventId}}\",\n  \"type\": \"invoice.payment_succeeded\",\n  \"data\": {\n    \"object\": {\n      \"id\": \"in_demo_001\",\n      \"customer\": \"cus_demo_001\",\n      \"number\": \"INV-DEMO-001\",\n      \"amount_due\": 1900,\n      \"amount_paid\": 1900,\n      \"currency\": \"usd\",\n      \"hosted_invoice_url\": \"https://invoice.stripe.com/i/demo\",\n      \"invoice_pdf\": \"https://invoice.stripe.com/i/demo.pdf\",\n      \"created\": 1745846400,\n      \"status_transitions\": { \"paid_at\": 1745846400 }\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/stripe/webhook",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "stripe", "webhook"]
+        },
+        "description": "IMPORTANT: This endpoint is signature-protected by Laravel Cashier's VerifyWebhookSignature middleware. POSTing this fake event from Postman will return HTTP 403 — that is expected and is what you want to show the client (the API rejects unsigned events).\n\nFor the LIVE demo where the webhook actually fires and creates the invoice + sends the email, do NOT click Send on this request. Instead:\n  1. Run `stripe listen --forward-to localhost:8000/api/stripe/webhook` in a terminal — it prints a webhook secret like whsec_abc...\n  2. Put that into .env as STRIPE_WEBHOOK_SECRET, then `php artisan config:clear`\n  3. Run step 2b (subscribe) — Stripe will deliver invoice.payment_succeeded automatically\n  4. Tail storage/logs/laravel.log to show the rendered invoice email to the client\n  5. Run step 4 to show the invoice now appears in the user's list"
+      }
+    },
+    {
+      "name": "4. List invoices (GET /api/invoices)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "console.log('Invoices for user:', JSON.stringify(j, null, 2));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/invoices",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "invoices"]
+        }
+      }
+    }
+  ]
+}
