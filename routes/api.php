@@ -5,7 +5,11 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\Auth\ProfileController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\PlanController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('plans', [PlanController::class, 'index'])->name('plans.index');
+Route::get('plans/{plan:slug}', [PlanController::class, 'show'])->name('plans.show');
 
 Route::prefix('auth')->group(function () {
     Route::post('register', [RegisterController::class, 'store'])->name('auth.register');

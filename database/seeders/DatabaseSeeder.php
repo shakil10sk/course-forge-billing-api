@@ -2,22 +2,35 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(PlansSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@courseforge.test'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('admin123'),
+                'role' => Role::Admin,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'demo@courseforge.test'],
+            [
+                'name' => 'Demo User',
+                'password' => Hash::make('demo123'),
+                'role' => Role::User,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
