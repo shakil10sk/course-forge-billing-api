@@ -1,0 +1,1062 @@
+openapi: 3.0.3
+info:
+  title: 'CourseForge API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+tags:
+  -
+    name: Endpoints
+    description: ''
+paths:
+  /api/stripe/webhook:
+    post:
+      summary: ''
+      operationId: postApiStripeWebhook
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/plans:
+    get:
+      summary: ''
+      operationId: getApiPlans
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      slug: free_trial
+                      name: 'Free Trial'
+                      price_cents: 0
+                      price: '0.00 USD'
+                      currency: usd
+                      interval: month
+                      trial_days: 14
+                      limits:
+                        api_calls: 1000
+                        ai_tokens: 50000
+                        seats: 1
+                      features:
+                        - '14-day full access'
+                        - '1,000 API calls'
+                        - '50K AI tokens'
+                        - 'Email support'
+                      stripe_price_id: null
+                    -
+                      slug: starter
+                      name: Starter
+                      price_cents: 1900
+                      price: '19.00 USD'
+                      currency: usd
+                      interval: month
+                      trial_days: 0
+                      limits:
+                        api_calls: 10000
+                        ai_tokens: 500000
+                        seats: 3
+                      features:
+                        - '10,000 API calls / month'
+                        - '500K AI tokens / month'
+                        - '3 seats'
+                        - 'Email support'
+                      stripe_price_id: null
+                    -
+                      slug: pro
+                      name: Pro
+                      price_cents: 4900
+                      price: '49.00 USD'
+                      currency: usd
+                      interval: month
+                      trial_days: 0
+                      limits:
+                        api_calls: 100000
+                        ai_tokens: 5000000
+                        seats: 10
+                      features:
+                        - '100,000 API calls / month'
+                        - '5M AI tokens / month'
+                        - '10 seats'
+                        - 'Priority support'
+                        - 'Webhook access'
+                      stripe_price_id: null
+                    -
+                      slug: team
+                      name: Team
+                      price_cents: 9900
+                      price: '99.00 USD'
+                      currency: usd
+                      interval: month
+                      trial_days: 0
+                      limits:
+                        api_calls: 0
+                        ai_tokens: 0
+                        seats: 50
+                      features:
+                        - 'Unlimited API calls'
+                        - 'Unlimited AI tokens'
+                        - '50 seats'
+                        - 'Priority support + dedicated Slack'
+                        - 'Custom rate limits'
+                        - SSO
+                      stripe_price_id: null
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        slug: free_trial
+                        name: 'Free Trial'
+                        price_cents: 0
+                        price: '0.00 USD'
+                        currency: usd
+                        interval: month
+                        trial_days: 14
+                        limits:
+                          api_calls: 1000
+                          ai_tokens: 50000
+                          seats: 1
+                        features:
+                          - '14-day full access'
+                          - '1,000 API calls'
+                          - '50K AI tokens'
+                          - 'Email support'
+                        stripe_price_id: null
+                      -
+                        slug: starter
+                        name: Starter
+                        price_cents: 1900
+                        price: '19.00 USD'
+                        currency: usd
+                        interval: month
+                        trial_days: 0
+                        limits:
+                          api_calls: 10000
+                          ai_tokens: 500000
+                          seats: 3
+                        features:
+                          - '10,000 API calls / month'
+                          - '500K AI tokens / month'
+                          - '3 seats'
+                          - 'Email support'
+                        stripe_price_id: null
+                      -
+                        slug: pro
+                        name: Pro
+                        price_cents: 4900
+                        price: '49.00 USD'
+                        currency: usd
+                        interval: month
+                        trial_days: 0
+                        limits:
+                          api_calls: 100000
+                          ai_tokens: 5000000
+                          seats: 10
+                        features:
+                          - '100,000 API calls / month'
+                          - '5M AI tokens / month'
+                          - '10 seats'
+                          - 'Priority support'
+                          - 'Webhook access'
+                        stripe_price_id: null
+                      -
+                        slug: team
+                        name: Team
+                        price_cents: 9900
+                        price: '99.00 USD'
+                        currency: usd
+                        interval: month
+                        trial_days: 0
+                        limits:
+                          api_calls: 0
+                          ai_tokens: 0
+                          seats: 50
+                        features:
+                          - 'Unlimited API calls'
+                          - 'Unlimited AI tokens'
+                          - '50 seats'
+                          - 'Priority support + dedicated Slack'
+                          - 'Custom rate limits'
+                          - SSO
+                        stripe_price_id: null
+                    items:
+                      type: object
+                      properties:
+                        slug:
+                          type: string
+                          example: free_trial
+                        name:
+                          type: string
+                          example: 'Free Trial'
+                        price_cents:
+                          type: integer
+                          example: 0
+                        price:
+                          type: string
+                          example: '0.00 USD'
+                        currency:
+                          type: string
+                          example: usd
+                        interval:
+                          type: string
+                          example: month
+                        trial_days:
+                          type: integer
+                          example: 14
+                        limits:
+                          type: object
+                          properties:
+                            api_calls:
+                              type: integer
+                              example: 1000
+                            ai_tokens:
+                              type: integer
+                              example: 50000
+                            seats:
+                              type: integer
+                              example: 1
+                        features:
+                          type: array
+                          example:
+                            - '14-day full access'
+                            - '1,000 API calls'
+                            - '50K AI tokens'
+                            - 'Email support'
+                          items:
+                            type: string
+                        stripe_price_id:
+                          type: string
+                          example: null
+                          nullable: true
+      tags:
+        - Endpoints
+      security: []
+  '/api/plans/{slug}':
+    get:
+      summary: ''
+      operationId: getApiPlansSlug
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    slug: free_trial
+                    name: 'Free Trial'
+                    price_cents: 0
+                    price: '0.00 USD'
+                    currency: usd
+                    interval: month
+                    trial_days: 14
+                    limits:
+                      api_calls: 1000
+                      ai_tokens: 50000
+                      seats: 1
+                    features:
+                      - '14-day full access'
+                      - '1,000 API calls'
+                      - '50K AI tokens'
+                      - 'Email support'
+                    stripe_price_id: null
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      slug:
+                        type: string
+                        example: free_trial
+                      name:
+                        type: string
+                        example: 'Free Trial'
+                      price_cents:
+                        type: integer
+                        example: 0
+                      price:
+                        type: string
+                        example: '0.00 USD'
+                      currency:
+                        type: string
+                        example: usd
+                      interval:
+                        type: string
+                        example: month
+                      trial_days:
+                        type: integer
+                        example: 14
+                      limits:
+                        type: object
+                        properties:
+                          api_calls:
+                            type: integer
+                            example: 1000
+                          ai_tokens:
+                            type: integer
+                            example: 50000
+                          seats:
+                            type: integer
+                            example: 1
+                      features:
+                        type: array
+                        example:
+                          - '14-day full access'
+                          - '1,000 API calls'
+                          - '50K AI tokens'
+                          - 'Email support'
+                        items:
+                          type: string
+                      stripe_price_id:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: slug
+        description: 'The slug of the plan.'
+        example: free_trial
+        required: true
+        schema:
+          type: string
+  /api/auth/register:
+    post:
+      summary: ''
+      operationId: postApiAuthRegister
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 120 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: zbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: architecto
+                device_name:
+                  type: string
+                  description: 'Must not be greater than 60 characters.'
+                  example: 'n'
+                  nullable: true
+              required:
+                - name
+                - email
+                - password
+      security: []
+  /api/auth/login:
+    post:
+      summary: ''
+      operationId: postApiAuthLogin
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+                device_name:
+                  type: string
+                  description: 'Must not be greater than 60 characters.'
+                  example: v
+                  nullable: true
+              required:
+                - email
+                - password
+      security: []
+  /api/auth/password/forgot:
+    post:
+      summary: ''
+      operationId: postApiAuthPasswordForgot
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: gbailey@example.net
+              required:
+                - email
+      security: []
+  /api/auth/password/reset:
+    post:
+      summary: ''
+      operationId: postApiAuthPasswordReset
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  description: ''
+                  example: architecto
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - token
+                - email
+                - password
+      security: []
+  /api/auth/logout:
+    post:
+      summary: ''
+      operationId: postApiAuthLogout
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/auth/refresh:
+    post:
+      summary: ''
+      operationId: postApiAuthRefresh
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/auth/email/resend:
+    post:
+      summary: ''
+      operationId: postApiAuthEmailResend
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  '/api/auth/email/verify/{id}/{hash}':
+    get:
+      summary: ''
+      operationId: getApiAuthEmailVerifyIdHash
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the verify.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+      -
+        in: path
+        name: hash
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/me:
+    get:
+      summary: ''
+      operationId: getApiMe
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    patch:
+      summary: ''
+      operationId: patchApiMe
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 120 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: zbailey@example.net
+                current_password:
+                  type: string
+                  description: 'This field is required when <code>password</code> is present.'
+                  example: null
+                password:
+                  type: string
+                  description: ''
+                  example: null
+      security: []
+    delete:
+      summary: ''
+      operationId: deleteApiMe
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/subscription:
+    get:
+      summary: ''
+      operationId: getApiSubscription
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: ''
+      operationId: postApiSubscription
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                plan_slug:
+                  type: string
+                  description: ''
+                  example: starter
+                  enum:
+                    - free_trial
+                    - starter
+                    - pro
+                    - team
+                payment_method_id:
+                  type: string
+                  description: 'Must start with one of <code>pm_</code>.'
+                  example: pm_bngz
+                coupon:
+                  type: string
+                  description: 'Must not be greater than 60 characters.'
+                  example: m
+                  nullable: true
+              required:
+                - plan_slug
+                - payment_method_id
+      security: []
+    patch:
+      summary: ''
+      operationId: patchApiSubscription
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                plan_slug:
+                  type: string
+                  description: ''
+                  example: starter
+                  enum:
+                    - free_trial
+                    - starter
+                    - pro
+                    - team
+              required:
+                - plan_slug
+      security: []
+    delete:
+      summary: ''
+      operationId: deleteApiSubscription
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/subscription/resume:
+    post:
+      summary: ''
+      operationId: postApiSubscriptionResume
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/subscription/coupon:
+    post:
+      summary: ''
+      operationId: postApiSubscriptionCoupon
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  description: 'Must not be greater than 60 characters.'
+                  example: b
+              required:
+                - code
+      security: []
+  /api/payment-methods:
+    get:
+      summary: ''
+      operationId: getApiPaymentMethods
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: ''
+      operationId: postApiPaymentMethods
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payment_method_id:
+                  type: string
+                  description: 'Must start with one of <code>pm_</code>.'
+                  example: pm_bngz
+                set_default:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+              required:
+                - payment_method_id
+      security: []
+  /api/payment-methods/setup-intent:
+    post:
+      summary: ''
+      operationId: postApiPaymentMethodsSetupIntent
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  '/api/payment-methods/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiPaymentMethodsId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the payment method.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/usage:
+    get:
+      summary: ''
+      operationId: getApiUsage
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  /api/invoices:
+    get:
+      summary: ''
+      operationId: getApiInvoices
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  '/api/invoices/{id}':
+    get:
+      summary: ''
+      operationId: getApiInvoicesId
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the invoice.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/invoices/{invoice_id}/download':
+    get:
+      summary: ''
+      operationId: getApiInvoicesInvoice_idDownload
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: invoice_id
+        description: 'The ID of the invoice.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/courses:
+    get:
+      summary: ''
+      operationId: getApiCourses
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  '/api/courses/{id}/summarize':
+    post:
+      summary: ''
+      operationId: postApiCoursesIdSummarize
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the course.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/admin/users:
+    get:
+      summary: ''
+      operationId: getApiAdminUsers
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  '/api/admin/users/{id}':
+    get:
+      summary: ''
+      operationId: getApiAdminUsersId
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/admin/metrics:
+    get:
+      summary: ''
+      operationId: getApiAdminMetrics
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  /api/admin/refunds:
+    post:
+      summary: ''
+      operationId: postApiAdminRefunds
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                invoice_id:
+                  type: integer
+                  description: 'The <code>id</code> of an existing record in the invoices table.'
+                  example: 16
+                amount_cents:
+                  type: integer
+                  description: 'Must be at least 1.'
+                  example: 22
+                  nullable: true
+                reason:
+                  type: string
+                  description: ''
+                  example: fraudulent
+                  enum:
+                    - requested_by_customer
+                    - duplicate
+                    - fraudulent
+                  nullable: true
+              required:
+                - invoice_id
+      security: []
