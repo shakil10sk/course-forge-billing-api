@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\Auth\ProfileController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\Admin\MetricsController as AdminMetricsController;
+use App\Http\Controllers\Api\Admin\RefundController as AdminRefundController;
+use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\PaymentMethodController;
@@ -55,9 +58,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('usage', [UsageController::class, 'index'])->name('usage.index');
 
-    // Metered surface — these endpoints count against the user's plan.
-    Route::middleware(['plan.limit:api_call', 'usage.track'])->group(function () {
+    // Metered surface — these endpoints count against the user's plan and apply per-plan rate limits.
+    Route::middleware(['plan.rate', 'plan.limit:api_call', 'usage.track'])->group(function () {
         Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
         Route::post('courses/{id}/summarize', [CourseController::class, 'summarize'])->name('courses.summarize');
+    });
+
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+        Route::get('metrics', [AdminMetricsController::class, 'show'])->name('metrics.show');
+        Route::post('refunds', [AdminRefundController::class, 'store'])->name('refunds.store');
     });
 });
