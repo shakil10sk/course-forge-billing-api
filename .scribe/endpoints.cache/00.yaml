@@ -755,7 +755,7 @@ endpoints:
         name: plan_slug
         description: ''
         required: true
-        example: starter
+        example: free_trial
         type: string
         enumValues:
           - free_trial
@@ -788,7 +788,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      plan_slug: starter
+      plan_slug: free_trial
       payment_method_id: pm_bngz
       coupon: m
     fileParameters: []
@@ -826,7 +826,7 @@ endpoints:
         name: plan_slug
         description: ''
         required: true
-        example: starter
+        example: free_trial
         type: string
         enumValues:
           - free_trial
@@ -837,7 +837,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      plan_slug: starter
+      plan_slug: free_trial
     fileParameters: []
     responses: []
     responseFields: []
@@ -1568,7 +1568,7 @@ endpoints:
         name: reason
         description: ''
         required: false
-        example: fraudulent
+        example: requested_by_customer
         type: string
         enumValues:
           - requested_by_customer
@@ -1580,7 +1580,7 @@ endpoints:
     cleanBodyParameters:
       invoice_id: 16
       amount_cents: 22
-      reason: fraudulent
+      reason: requested_by_customer
     fileParameters: []
     responses: []
     responseFields: []

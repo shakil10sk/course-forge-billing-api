@@ -42,4 +42,46 @@ class LoginTest extends TestCase
 
         $this->assertCount(0, $user->fresh()->tokens);
     }
+
+    public function test_repeated_failed_logins_are_throttled(): void
+    {
+        User::factory()->create([
+            'email' => 'victim@example.com',
+            'password' => Hash::make('correct-horse'),
+        ]);
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/auth/login', [
+                'email' => 'victim@example.com',
+                'password' => 'wrong',
+            ])->assertStatus(422);
+        }
+
+        // Sixth attempt — even with the right password — should be throttled.
+        $response = $this->postJson('/api/auth/login', [
+            'email' => 'victim@example.com',
+            'password' => 'correct-horse',
+        ])->assertStatus(422);
+
+        $errors = $response->json('errors.email.0');
+        $this->assertStringContainsString('Too many failed attempts', $errors);
+    }
+
+    public function test_logging_in_again_with_same_device_name_revokes_the_previous_token(): void
+    {
+        $user = User::factory()->create(['password' => Hash::make('correct-horse')]);
+        $oldToken = $user->createToken('iphone')->plainTextToken;
+
+        $this->postJson('/api/auth/login', [
+            'email' => $user->email,
+            'password' => 'correct-horse',
+            'device_name' => 'iphone',
+        ])->assertOk();
+
+        // Old token should be revoked.
+        $this->assertCount(1, $user->fresh()->tokens);
+        $this->withHeader('Authorization', "Bearer {$oldToken}")
+            ->getJson('/api/me')
+            ->assertUnauthorized();
+    }
 }

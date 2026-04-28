@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "CourseForge API Documentation",
-        "_postman_id": "960ca965-dd2b-42b1-9052-468eff366909",
+        "_postman_id": "176147c6-2b78-4ce5-ad43-ba0cb038900b",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -598,7 +598,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"plan_slug\":\"starter\",\"payment_method_id\":\"pm_bngz\",\"coupon\":\"m\"}"
+                            "raw": "{\"plan_slug\":\"free_trial\",\"payment_method_id\":\"pm_bngz\",\"coupon\":\"m\"}"
                         },
                         "description": "",
                         "auth": {
@@ -629,7 +629,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"plan_slug\":\"starter\"}"
+                            "raw": "{\"plan_slug\":\"free_trial\"}"
                         },
                         "description": "",
                         "auth": {
@@ -1334,7 +1334,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"invoice_id\":16,\"amount_cents\":22,\"reason\":\"fraudulent\"}"
+                            "raw": "{\"invoice_id\":16,\"amount_cents\":22,\"reason\":\"requested_by_customer\"}"
                         },
                         "description": "",
                         "auth": {

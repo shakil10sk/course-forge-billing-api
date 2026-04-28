@@ -2356,7 +2356,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"plan_slug\": \"starter\",
+    \"plan_slug\": \"free_trial\",
     \"payment_method_id\": \"pm_bngz\",
     \"coupon\": \"m\"
 }"
@@ -2374,7 +2374,7 @@ const headers = {
 };
 
 let body = {
-    "plan_slug": "starter",
+    "plan_slug": "free_trial",
     "payment_method_id": "pm_bngz",
     "coupon": "m"
 };
@@ -2468,10 +2468,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="plan_slug"                data-endpoint="POSTapi-subscription"
-               value="starter"
+               value="free_trial"
                data-component="body">
     <br>
-<p>Example: <code>starter</code></p>
+<p>Example: <code>free_trial</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>free_trial</code></li> <li><code>starter</code></li> <li><code>pro</code></li> <li><code>team</code></li></ul>
         </div>
@@ -2518,7 +2518,7 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"plan_slug\": \"starter\"
+    \"plan_slug\": \"free_trial\"
 }"
 </code></pre></div>
 
@@ -2534,7 +2534,7 @@ const headers = {
 };
 
 let body = {
-    "plan_slug": "starter"
+    "plan_slug": "free_trial"
 };
 
 fetch(url, {
@@ -2626,10 +2626,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="plan_slug"                data-endpoint="PATCHapi-subscription"
-               value="starter"
+               value="free_trial"
                data-component="body">
     <br>
-<p>Example: <code>starter</code></p>
+<p>Example: <code>free_trial</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>free_trial</code></li> <li><code>starter</code></li> <li><code>pro</code></li> <li><code>team</code></li></ul>
         </div>
@@ -4705,7 +4705,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"invoice_id\": 16,
     \"amount_cents\": 22,
-    \"reason\": \"fraudulent\"
+    \"reason\": \"requested_by_customer\"
 }"
 </code></pre></div>
 
@@ -4723,7 +4723,7 @@ const headers = {
 let body = {
     "invoice_id": 16,
     "amount_cents": 22,
-    "reason": "fraudulent"
+    "reason": "requested_by_customer"
 };
 
 fetch(url, {
@@ -4839,10 +4839,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="reason"                data-endpoint="POSTapi-admin-refunds"
-               value="fraudulent"
+               value="requested_by_customer"
                data-component="body">
     <br>
-<p>Example: <code>fraudulent</code></p>
+<p>Example: <code>requested_by_customer</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>requested_by_customer</code></li> <li><code>duplicate</code></li> <li><code>fraudulent</code></li></ul>
         </div>

@@ -635,7 +635,7 @@ paths:
                 plan_slug:
                   type: string
                   description: ''
-                  example: starter
+                  example: free_trial
                   enum:
                     - free_trial
                     - starter
@@ -672,7 +672,7 @@ paths:
                 plan_slug:
                   type: string
                   description: ''
-                  example: starter
+                  example: free_trial
                   enum:
                     - free_trial
                     - starter
@@ -1051,7 +1051,7 @@ paths:
                 reason:
                   type: string
                   description: ''
-                  example: fraudulent
+                  example: requested_by_customer
                   enum:
                     - requested_by_customer
                     - duplicate

@@ -1,0 +1,212 @@
+/* CourseForge mail theme — distinct from the Laravel default chrome.
+   Dark slate canvas, amber accent rule, monospace meta. */
+
+* { box-sizing: border-box; }
+
+body, body *:not(html):not(style):not(br):not(tr):not(code) {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    line-height: 1.55;
+}
+
+body {
+    background: #f4f1ec;
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+a { color: #b45309; text-decoration: none; border-bottom: 1px solid rgba(180, 83, 9, 0.3); }
+a img { border: none; }
+
+/* Outer wrapper */
+.wrapper {
+    background: #f4f1ec;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Card */
+.content {
+    background: #ffffff;
+    margin: 0 auto;
+    padding: 0;
+    width: 600px;
+    max-width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #e7e2d9;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+/* Header — black bar with monospace wordmark and accent dot */
+.header {
+    background: #0f172a;
+    color: #f4f1ec;
+    padding: 18px 32px;
+    display: block;
+}
+
+.header a {
+    color: #f4f1ec;
+    border-bottom: none;
+    font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.header a::before {
+    content: "▸";
+    color: #f59e0b;
+    margin-right: 8px;
+}
+
+/* Body — left amber rule, generous padding */
+.body {
+    background: #ffffff;
+    border-left: 3px solid #f59e0b;
+    margin: 0;
+    padding: 32px 32px 8px 29px;
+    width: 100%;
+}
+
+.inner-body {
+    background: #ffffff;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+}
+
+h1 {
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+h2 { color: #0f172a; font-size: 18px; font-weight: 600; margin: 24px 0 8px; }
+h3 { color: #0f172a; font-size: 15px; font-weight: 600; margin: 16px 0 4px; }
+
+p {
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 14px;
+}
+
+p.sub { font-size: 13px; color: #64748b; }
+
+strong { color: #0f172a; font-weight: 600; }
+em { color: #0f172a; font-style: normal; background: #fef3c7; padding: 0 4px; border-radius: 2px; }
+
+/* Tables (markdown emits these for | | rows) */
+table.table, table {
+    border-collapse: collapse;
+    margin: 16px 0 20px;
+    width: 100%;
+}
+
+table.table th, table.table td, table th, table td {
+    text-align: left;
+    padding: 10px 0;
+    font-size: 14px;
+    border-bottom: 1px dotted #cbd5e1;
+}
+
+table.table th, table th {
+    color: #64748b;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Custom button — squared, no shadow, monospace label */
+.action {
+    margin: 20px 0;
+    padding: 0;
+    text-align: left;
+}
+
+.button {
+    background-color: #0f172a;
+    border-radius: 4px;
+    color: #f4f1ec;
+    display: inline-block;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-bottom: none;
+    font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.button-primary, .button-success { background: #0f172a; color: #f4f1ec; }
+.button-error { background: #b91c1c; color: #fef2f2; }
+
+.button::after {
+    content: " →";
+    color: #f59e0b;
+}
+
+/* Panels */
+.panel {
+    background: #fef3c7;
+    border-left: 3px solid #f59e0b;
+    margin: 18px 0;
+    padding: 14px 18px;
+    color: #78350f;
+    font-size: 14px;
+    border-radius: 0 3px 3px 0;
+}
+
+.panel-content { color: #78350f; }
+.panel-item { padding: 0; }
+.panel-item p:last-of-type { margin-bottom: 0; padding-bottom: 0; }
+
+/* Subcopy — tight, dim */
+.subcopy {
+    border-top: 1px dotted #cbd5e1;
+    margin-top: 28px;
+    padding-top: 18px;
+    color: #64748b;
+}
+
+.subcopy p, .subcopy a { font-size: 12px; color: #64748b; line-height: 1.55; }
+.subcopy a { color: #b45309; border-bottom-color: rgba(180, 83, 9, 0.4); }
+
+/* Footer — monospace meta strip */
+.footer {
+    background: #0f172a;
+    color: #94a3b8;
+    margin: 0;
+    padding: 18px 32px;
+    text-align: left;
+    width: 100%;
+}
+
+.footer p {
+    color: #94a3b8;
+    font-family: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+    font-size: 11px;
+    margin: 0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.footer a { color: #f59e0b; border-bottom-color: rgba(245, 158, 11, 0.4); }
+
+/* Mobile */
+@media only screen and (max-width: 600px) {
+    .content { width: 100% !important; border-radius: 0; }
+    .header, .body, .footer { padding-left: 18px !important; padding-right: 18px !important; }
+    .body { padding-left: 15px !important; }
+}
