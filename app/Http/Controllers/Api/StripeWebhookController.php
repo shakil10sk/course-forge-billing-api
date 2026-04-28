@@ -6,6 +6,7 @@ use App\Enums\InvoiceStatus;
 use App\Jobs\SendInvoiceReceipt;
 use App\Jobs\SendPaymentFailedNotification;
 use App\Jobs\SendSubscriptionCanceledEmail;
+use App\Jobs\SendTrialEndedEmail;
 use App\Jobs\SendTrialEndingSoonEmail;
 use App\Models\Invoice;
 use App\Models\WebhookEvent;
@@ -84,7 +85,20 @@ class StripeWebhookController extends CashierWebhookController
     protected function handleCustomerSubscriptionUpdated(array $payload)
     {
         // Let Cashier sync first, then layer our state-tracking on top.
-        return parent::handleCustomerSubscriptionUpdated($payload);
+        $response = parent::handleCustomerSubscriptionUpdated($payload);
+
+        $previousStatus = $payload['data']['previous_attributes']['status'] ?? null;
+        $currentStatus = $payload['data']['object']['status'] ?? null;
+
+        if ($previousStatus === 'trialing' && $currentStatus !== 'trialing') {
+            $user = $this->getUserByStripeId($payload['data']['object']['customer'] ?? null);
+            if ($user) {
+                $converted = in_array($currentStatus, ['active', 'past_due'], true);
+                SendTrialEndedEmail::dispatch($user->id, $converted);
+            }
+        }
+
+        return $response;
     }
 
     protected function handleCustomerSubscriptionDeleted(array $payload)

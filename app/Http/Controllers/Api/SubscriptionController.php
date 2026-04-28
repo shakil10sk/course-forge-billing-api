@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Subscription\SubscribeRequest;
 use App\Http\Requests\Subscription\SwapPlanRequest;
+use App\Mail\PlanChangedMail;
 use App\Models\Plan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Laravel\Cashier\Exceptions\IncompletePayment;
 use Stripe\Exception\CardException;
 
@@ -75,10 +77,11 @@ class SubscriptionController extends Controller
             return response()->json(['message' => 'Already on this plan.'], 422);
         }
 
-        // Upgrades invoice immediately so the user gets prorated charges; downgrades just swap.
+        $previousPlan = Plan::where('stripe_price_id', $current)->first();
         $isUpgrade = $this->isUpgrade($current, $newPlan->stripe_price_id);
 
         try {
+            // Upgrades invoice immediately so the user gets prorated charges; downgrades just swap.
             $isUpgrade ? $sub->swapAndInvoice($newPlan->stripe_price_id)
                        : $sub->swap($newPlan->stripe_price_id);
         } catch (IncompletePayment $e) {
@@ -86,6 +89,10 @@ class SubscriptionController extends Controller
                 'message' => 'Payment requires additional confirmation.',
                 'payment_url' => route('cashier.payment', ['id' => $e->payment->id]),
             ], 402);
+        }
+
+        if ($previousPlan) {
+            Mail::to($user->email)->queue(new PlanChangedMail($user, $previousPlan, $newPlan, $isUpgrade));
         }
 
         return response()->json(['data' => $this->present($user->refresh(), $sub->refresh())]);
