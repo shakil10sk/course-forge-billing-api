@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\Admin\RefundController as AdminRefundController;
 use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\PaymentMethodController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\StripeWebhookController;
@@ -57,6 +58,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('payment-methods/{id}', [PaymentMethodController::class, 'destroy'])->name('payment-methods.destroy');
 
     Route::get('usage', [UsageController::class, 'index'])->name('usage.index');
+
+    Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
+    Route::get('invoices/{invoice}/download', [InvoiceController::class, 'download'])->name('invoices.download');
 
     // Metered surface — these endpoints count against the user's plan and apply per-plan rate limits.
     Route::middleware(['plan.rate', 'plan.limit:api_call', 'usage.track'])->group(function () {
